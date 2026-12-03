@@ -1,0 +1,74 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # creates the GitHub Release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          version: "~> v2"
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+
+  # Runs `iss version` from the built archive on each operating system.
+  smoke:
+    needs: release
+    name: smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux_amd64
+            ext: tar.gz
+          - os: macos-latest
+            target: darwin_arm64
+            ext: tar.gz
+          - os: windows-latest
+            target: windows_amd64
+            ext: zip
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+      - name: unpack
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ARCHIVE="iss_${VERSION}_${{ matrix.target }}.${{ matrix.ext }}"
+          mkdir smoke
+          if [ "${{ matrix.ext }}" = zip ]; then
+            powershell -NoProfile -Command "Expand-Archive -Path '$ARCHIVE' -DestinationPath smoke"
+          else
+            tar -xzf "$ARCHIVE" -C smoke
+          fi
+      - name: iss version
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          OUT="$(./smoke/iss version)"
+          echo "$OUT"
+          test "$OUT" = "iss $VERSION"

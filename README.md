@@ -92,6 +92,10 @@ The file format is described in [SRD section 5](docs/srd.md#5-data-format). This
 
 Agents can work with the files alone. `iss init` writes `.issues/README.md` for them, and prints a snippet to paste into `AGENTS.md` or `CLAUDE.md`.
 
+## License
+
+The license has not been chosen yet. [LICENSE](LICENSE) is a placeholder that must be replaced before the first public release.
+
 ## More
 
 - [PRD](docs/prd.md): why and what. [SRD](docs/srd.md): exact behaviour. [Plan](docs/plan-v1.md): build order. [CONTEXT.md](CONTEXT.md): the terms used. [ADRs](docs/adr/): decisions.
