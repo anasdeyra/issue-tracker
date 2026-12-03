@@ -49,7 +49,7 @@ func runList(env Env, status, labels []string, assignee string, all, asJSON bool
 		return fail(env, 1, "cannot read .issues/: %v", err)
 	}
 	valid := warnInvalid(env, entries)
-	if err := withGit(env, root, valid); err != nil {
+	if _, err := withGit(env, root, valid); err != nil {
 		return fail(env, 1, "%v", err)
 	}
 	var shown []*entry

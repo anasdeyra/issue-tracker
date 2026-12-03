@@ -39,7 +39,7 @@ func runShow(env Env, arg string, asJSON bool) int {
 	if err != nil {
 		return fail(env, 1, "%v", err)
 	}
-	if err := withGit(env, root, []*entry{e}); err != nil {
+	if _, err := withGit(env, root, []*entry{e}); err != nil {
 		return fail(env, 1, "%v", err)
 	}
 	f := e.File

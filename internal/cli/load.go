@@ -150,19 +150,19 @@ func (g *gitState) fill(entries []*entry) {
 	}
 }
 
-// withGit loads the git state for entries and fills them, so list and show
-// share one code path (T12).
-func withGit(env Env, root string, entries []*entry) error {
+// withGit loads the git state for entries and fills them, so list, show and
+// start share one code path.
+func withGit(env Env, root string, entries []*entry) (*gitState, error) {
 	ids := make([]string, len(entries))
 	for i, e := range entries {
 		ids[i] = e.ID
 	}
 	g, err := loadGitState(env, root, ids)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	g.fill(entries)
-	return nil
+	return g, nil
 }
 
 // warnInvalid prints one warning per invalid file and returns the valid

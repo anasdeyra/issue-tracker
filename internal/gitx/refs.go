@@ -42,3 +42,11 @@ func UserName(root string) (string, error) {
 	}
 	return strings.TrimSpace(string(out)), nil
 }
+
+// Switch runs `git switch args...` in root. It is the only git command that
+// changes repository state, and only `iss start` calls it (ENV-5). A failure
+// is an *Error that carries git's stderr.
+func Switch(root string, args ...string) error {
+	_, err := Run(root, append([]string{"switch"}, args...)...)
+	return err
+}
