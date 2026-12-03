@@ -36,7 +36,7 @@ type command struct {
 
 // Run executes one `iss` invocation and returns its exit code (CLI-6).
 func Run(env Env) int {
-	return run(env, []command{initCommand()}) // later tasks add their commands here
+	return run(env, []command{initCommand(), newCommand()}) // later tasks add their commands here
 }
 
 func run(env Env, cmds []command) int {
