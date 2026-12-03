@@ -16,6 +16,14 @@ _Avoid_: board, backlog
 A short random identifier, unique without coordination between branches. Assigned at creation and never changes.
 _Avoid_: number, key
 
+**Known IDs**:
+Every Issue ID that exists or ever existed in the repository (working tree and history). A new Issue ID never equals, prefixes or is prefixed by one.
+_Avoid_: used IDs
+
+**Reserved word**:
+The ID-shaped first segment of a branch name. A new Issue ID is never equal to, a prefix of, or prefixed by one, so no new Issue can silently link to an existing branch.
+_Avoid_: blocked ID
+
 **Status**:
 The lifecycle value stored in an Issue file: open, in-progress, paused or closed.
 _Avoid_: state, stage
