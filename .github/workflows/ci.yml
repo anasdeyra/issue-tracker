@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      # Format, vet and the race detector run on Linux only (VER-4).
+      - name: gofmt
+        if: matrix.os == 'ubuntu-latest'
+        run: test -z "$(gofmt -l .)"
+      - name: go vet
+        if: matrix.os == 'ubuntu-latest'
+        run: go vet ./...
+      - name: go test -race
+        if: matrix.os == 'ubuntu-latest'
+        run: go test -race ./...
+      - name: go test
+        if: matrix.os != 'ubuntu-latest'
+        run: go test ./...
+
+      # The release binary is built without cgo (ENV-1).
+      - name: go build
+        run: go build ./cmd/iss
+        env:
+          CGO_ENABLED: "0"
