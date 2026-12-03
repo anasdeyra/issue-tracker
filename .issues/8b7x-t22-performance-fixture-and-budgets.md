@@ -1,7 +1,7 @@
 ---
 id: 8b7x
 title: T22 Performance fixture and budgets
-status: open  # open | in-progress | paused | closed
+status: closed  # open | in-progress | paused | closed
 labels: [v1]
 created: 2026-12-03T21:42:58Z
 ---

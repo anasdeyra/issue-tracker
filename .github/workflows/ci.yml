@@ -36,6 +36,13 @@ jobs:
         if: matrix.os != 'ubuntu-latest'
         run: go test ./...
 
+      # NFR-1 budgets are defined for ubuntu-latest, so they run there only.
+      - name: performance budgets
+        if: matrix.os == 'ubuntu-latest'
+        run: go test ./internal/cli -run 'TestPerf' -count=1 -v
+        env:
+          ISS_PERF: "1"
+
       # The release binary is built without cgo (ENV-1).
       - name: go build
         run: go build ./cmd/iss
