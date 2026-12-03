@@ -1,7 +1,7 @@
 ---
 id: vsvb
 title: T11 Effective Status rules
-status: open  # open | in-progress | paused | closed
+status: closed  # open | in-progress | paused | closed
 labels: [v1]
 created: 2026-12-03T21:42:57Z
 ---
