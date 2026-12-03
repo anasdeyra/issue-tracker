@@ -20,6 +20,14 @@ _Avoid_: number, key
 The lifecycle value stored in an Issue file: open, in-progress, paused or closed.
 _Avoid_: state, stage
 
+**Stored Status**:
+The Status written in an Issue file, as opposed to the Effective Status shown to users.
+_Avoid_: raw status
+
+**Frontmatter**:
+The block of `key: value` lines at the top of an Issue file, between two `---` lines. It holds the Issue's ID, title, Status and other fields.
+_Avoid_: header, metadata
+
 **Linked Branch**:
 A git branch whose name, after any prefix directory such as `issue/`, starts with an Issue's ID, tying the branch to that Issue.
 _Avoid_: feature branch

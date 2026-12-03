@@ -1,0 +1,69 @@
+{
+  "Name": ".issues/block-title.md",
+  "BOM": false,
+  "CRLF": false,
+  "Flow": false,
+  "Err": "",
+  "Keys": [
+    {
+      "Name": "id",
+      "Line": 2,
+      "End": 2,
+      "Kind": "scalar",
+      "Value": "c5q8r",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        4,
+        14
+      ]
+    },
+    {
+      "Name": "title",
+      "Line": 3,
+      "End": 7,
+      "Kind": "scalar",
+      "Value": "A folded title across lines\nwith a break",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        14,
+        72
+      ]
+    },
+    {
+      "Name": "status",
+      "Line": 8,
+      "End": 8,
+      "Kind": "scalar",
+      "Value": "closed",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        72,
+        87
+      ]
+    },
+    {
+      "Name": "created",
+      "Line": 9,
+      "End": 9,
+      "Kind": "scalar",
+      "Value": "2026-12-03T10:15:00Z",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        87,
+        117
+      ]
+    }
+  ],
+  "Description": "Body.",
+  "Comments": null,
+  "CloseLine": 10,
+  "CommentsLine": 0
+}

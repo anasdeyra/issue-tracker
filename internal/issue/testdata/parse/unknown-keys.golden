@@ -1,0 +1,128 @@
+{
+  "Name": ".issues/unknown-keys.md",
+  "BOM": false,
+  "CRLF": false,
+  "Flow": false,
+  "Err": "",
+  "Keys": [
+    {
+      "Name": "id",
+      "Line": 3,
+      "End": 3,
+      "Kind": "scalar",
+      "Value": "b4m7n",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        24,
+        34
+      ]
+    },
+    {
+      "Name": "title",
+      "Line": 4,
+      "End": 4,
+      "Kind": "scalar",
+      "Value": "Keep unknown keys",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        34,
+        59
+      ]
+    },
+    {
+      "Name": "status",
+      "Line": 5,
+      "End": 5,
+      "Kind": "scalar",
+      "Value": "paused",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        59,
+        74
+      ]
+    },
+    {
+      "Name": "priority",
+      "Line": 6,
+      "End": 6,
+      "Kind": "scalar",
+      "Value": "high",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        74,
+        89
+      ]
+    },
+    {
+      "Name": "estimate",
+      "Line": 8,
+      "End": 10,
+      "Kind": "other",
+      "Value": "",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        90,
+        125
+      ]
+    },
+    {
+      "Name": "labels",
+      "Line": 11,
+      "End": 13,
+      "Kind": "sequence",
+      "Value": "",
+      "Items": [
+        "one",
+        "two"
+      ],
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        125,
+        149
+      ]
+    },
+    {
+      "Name": "created",
+      "Line": 15,
+      "End": 15,
+      "Kind": "scalar",
+      "Value": "2026-12-03T10:15:00Z",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        174,
+        204
+      ]
+    },
+    {
+      "Name": "reopened",
+      "Line": 16,
+      "End": 16,
+      "Kind": "scalar",
+      "Value": "2026-12-06T08:00:00Z",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        204,
+        235
+      ]
+    }
+  ],
+  "Description": "",
+  "Comments": null,
+  "CloseLine": 17,
+  "CommentsLine": 0
+}

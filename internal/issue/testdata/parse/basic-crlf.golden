@@ -1,0 +1,113 @@
+{
+  "Name": ".issues/basic.md",
+  "BOM": false,
+  "CRLF": true,
+  "Flow": false,
+  "Err": "",
+  "Keys": [
+    {
+      "Name": "id",
+      "Line": 2,
+      "End": 2,
+      "Kind": "scalar",
+      "Value": "a3f9k",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        5,
+        16
+      ]
+    },
+    {
+      "Name": "title",
+      "Line": 3,
+      "End": 3,
+      "Kind": "scalar",
+      "Value": "Login fails when password contains a plus sign",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        16,
+        71
+      ]
+    },
+    {
+      "Name": "status",
+      "Line": 4,
+      "End": 4,
+      "Kind": "scalar",
+      "Value": "open",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "  # open | in-progress | paused | closed",
+      "Bytes": [
+        71,
+        125
+      ]
+    },
+    {
+      "Name": "labels",
+      "Line": 5,
+      "End": 5,
+      "Kind": "sequence",
+      "Value": "",
+      "Items": [
+        "bug",
+        "auth"
+      ],
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        125,
+        146
+      ]
+    },
+    {
+      "Name": "assignee",
+      "Line": 6,
+      "End": 6,
+      "Kind": "scalar",
+      "Value": "anas",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        146,
+        162
+      ]
+    },
+    {
+      "Name": "created",
+      "Line": 7,
+      "End": 7,
+      "Kind": "scalar",
+      "Value": "2026-12-03T10:15:00Z",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        162,
+        193
+      ]
+    }
+  ],
+  "Description": "Steps to reproduce.\n\nSecond paragraph.",
+  "Comments": [
+    {
+      "Time": "2026-12-04T09:00:00Z",
+      "Author": "anas",
+      "Text": "First note.",
+      "Line": 16
+    },
+    {
+      "Time": "2026-12-05T11:30:00Z",
+      "Author": "agent",
+      "Text": "Second note\nover two lines.",
+      "Line": 19
+    }
+  ],
+  "CloseLine": 8,
+  "CommentsLine": 14
+}

@@ -1,0 +1,2 @@
+# Golden files are compared byte for byte; keep git from rewriting line endings.
+internal/**/testdata/** -text

@@ -1,0 +1,82 @@
+{
+  "Name": ".issues/comment-headings.md",
+  "BOM": false,
+  "CRLF": false,
+  "Flow": false,
+  "Err": "",
+  "Keys": [
+    {
+      "Name": "id",
+      "Line": 2,
+      "End": 2,
+      "Kind": "scalar",
+      "Value": "d6s9t",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        4,
+        14
+      ]
+    },
+    {
+      "Name": "title",
+      "Line": 3,
+      "End": 3,
+      "Kind": "scalar",
+      "Value": "Headings inside comments",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        14,
+        46
+      ]
+    },
+    {
+      "Name": "status",
+      "Line": 4,
+      "End": 4,
+      "Kind": "scalar",
+      "Value": "open",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        46,
+        59
+      ]
+    },
+    {
+      "Name": "created",
+      "Line": 5,
+      "End": 5,
+      "Kind": "scalar",
+      "Value": "2026-12-03T10:15:00Z",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        59,
+        89
+      ]
+    }
+  ],
+  "Description": "Description with ### 2026-01-01T00:00:00Z nobody in it.",
+  "Comments": [
+    {
+      "Time": "2026-12-04T09:00:00Z",
+      "Author": "anas",
+      "Text": "Text with a heading-like line:\n### not a comment heading\n#### 2026-12-04T09:00:00Z nobody\n ### 2026-12-04T09:00:00Z nobody",
+      "Line": 14
+    },
+    {
+      "Time": "2026-12-05T09:00:00Z",
+      "Author": "agent",
+      "Text": "Last.",
+      "Line": 22
+    }
+  ],
+  "CloseLine": 6,
+  "CommentsLine": 10
+}

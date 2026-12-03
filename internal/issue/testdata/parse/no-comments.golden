@@ -1,0 +1,69 @@
+{
+  "Name": ".issues/no-comments.md",
+  "BOM": false,
+  "CRLF": false,
+  "Flow": false,
+  "Err": "",
+  "Keys": [
+    {
+      "Name": "id",
+      "Line": 2,
+      "End": 2,
+      "Kind": "scalar",
+      "Value": "e7v2w",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        4,
+        14
+      ]
+    },
+    {
+      "Name": "title",
+      "Line": 3,
+      "End": 3,
+      "Kind": "scalar",
+      "Value": "No trailing newline",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        14,
+        41
+      ]
+    },
+    {
+      "Name": "status",
+      "Line": 4,
+      "End": 4,
+      "Kind": "scalar",
+      "Value": "open",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        41,
+        54
+      ]
+    },
+    {
+      "Name": "created",
+      "Line": 5,
+      "End": 5,
+      "Kind": "scalar",
+      "Value": "2026-12-03T10:15:00Z",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        54,
+        84
+      ]
+    }
+  ],
+  "Description": "Body without comments, no final newline.",
+  "Comments": null,
+  "CloseLine": 6,
+  "CommentsLine": 0
+}

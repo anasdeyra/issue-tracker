@@ -1,0 +1,69 @@
+{
+  "Name": ".issues/flow.md",
+  "BOM": false,
+  "CRLF": false,
+  "Flow": true,
+  "Err": "",
+  "Keys": [
+    {
+      "Name": "id",
+      "Line": 2,
+      "End": 2,
+      "Kind": "scalar",
+      "Value": "f8x3y",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        4,
+        82
+      ]
+    },
+    {
+      "Name": "title",
+      "Line": 2,
+      "End": 2,
+      "Kind": "scalar",
+      "Value": "Flow mapping",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        4,
+        82
+      ]
+    },
+    {
+      "Name": "status",
+      "Line": 2,
+      "End": 2,
+      "Kind": "scalar",
+      "Value": "open",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        4,
+        82
+      ]
+    },
+    {
+      "Name": "created",
+      "Line": 2,
+      "End": 2,
+      "Kind": "scalar",
+      "Value": "2026-12-03T10:15:00Z",
+      "Items": null,
+      "ItemsScalar": true,
+      "Comment": "",
+      "Bytes": [
+        4,
+        82
+      ]
+    }
+  ],
+  "Description": "",
+  "Comments": null,
+  "CloseLine": 3,
+  "CommentsLine": 0
+}
