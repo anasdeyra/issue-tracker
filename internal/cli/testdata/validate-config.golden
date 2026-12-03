@@ -1,0 +1,4 @@
+.issues/config.yml:1: error: config must be a YAML mapping
+2 files, 1 errors, 0 warnings
+--- stderr
+--- exit 1

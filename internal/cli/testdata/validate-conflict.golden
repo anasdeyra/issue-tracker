@@ -1,0 +1,4 @@
+.issues/a3f9k-x.md:3: error: file has an unresolved merge conflict; resolve it, keeping both sides' Comments
+1 files, 1 errors, 0 warnings
+--- stderr
+--- exit 1

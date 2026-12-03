@@ -1,0 +1,12 @@
+.issues/b2c3-no-close.md:1: error: frontmatter has no closing "---" line
+.issues/c3d4-dupkey.md:6: error: duplicate key "title" (first on line 3)
+.issues/d4e5-missing.md:1: error: required key "title" is missing
+.issues/e5f6-badstatus.md:4: error: status "done" must be one of open, in-progress, paused, closed
+.issues/f6g7-mismatch.md:2: error: filename ID "f6g7" does not match id "f6g8"; rename the file or fix the id
+.issues/g7h8-one.md:2: error: id "g7h8" is also used by .issues/g7h8-two.md; run "iss reid .issues/g7h8-two.md" on the Issue created last
+.issues/g7h8-two.md:2: error: id "g7h8" is also used by .issues/g7h8-one.md; run "iss reid .issues/g7h8-two.md" on the Issue created last
+.issues/m2n3-short.md:2: warning: id "m2n3" is a prefix of id "m2n3x"; prefix lookup needs the full ID
+.issues/m2n3x-long.md:2: warning: id "m2n3x" starts with id "m2n3"; prefix lookup needs the full ID
+9 files, 7 errors, 2 warnings
+--- stderr
+--- exit 1
