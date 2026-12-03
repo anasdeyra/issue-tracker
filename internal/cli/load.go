@@ -250,3 +250,34 @@ func sortNewestFirst(entries []*entry) {
 		return a.ID < b.ID
 	})
 }
+
+// loadOne resolves the one Issue an <id> argument names, for the commands that
+// edit it (CLI-11: an invalid target fails).
+func loadOne(env Env, arg string) (root string, e *entry, err error) {
+	if root, err = trackerRoot(env); err != nil {
+		return "", nil, err
+	}
+	entries, err := loadEntries(root)
+	if err != nil {
+		return "", nil, fmt.Errorf("cannot read .issues/: %w", err)
+	}
+	e, err = resolve(arg, entries)
+	return root, e, err
+}
+
+// writeIssue replaces the Issue file of e with data (FMT-23).
+func writeIssue(root string, e *entry, data []byte) error {
+	if err := issue.WriteAtomic(filepath.Join(root, e.Path), data); err != nil {
+		return fmt.Errorf("cannot write %s: %w", e.Path, err)
+	}
+	return nil
+}
+
+// reparse reads the edited bytes back, so the next edit patches them.
+func reparse(f *issue.File, data []byte) (*issue.File, error) {
+	nf, _ := issue.Parse(f.Name, data)
+	return nf, nf.Err
+}
+
+// timeLayout is the timestamp form of FMT-8, for `reopened` (CLI-7).
+const timeLayout = "2006-01-02T15:04:05Z"
