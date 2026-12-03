@@ -1,7 +1,7 @@
 ---
 id: 4ed9
 title: T17 iss sync
-status: open  # open | in-progress | paused | closed
+status: closed  # open | in-progress | paused | closed
 labels: [v1]
 created: 2026-12-03T21:42:58Z
 ---
