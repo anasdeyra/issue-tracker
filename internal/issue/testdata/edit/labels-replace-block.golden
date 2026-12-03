@@ -1,0 +1,5 @@
+@@ line 7
+- labels:  # tag list
+-   - one
+-   - two
++ labels: [one]  # tag list

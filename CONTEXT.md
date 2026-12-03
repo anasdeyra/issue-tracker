@@ -28,6 +28,10 @@ _Avoid_: raw status
 The block of `key: value` lines at the top of an Issue file, between two `---` lines. It holds the Issue's ID, title, Status and other fields.
 _Avoid_: header, metadata
 
+**Slug**:
+The lowercase, hyphenated form of an Issue's title at creation, used in its filename after the Issue ID.
+_Avoid_: handle
+
 **Linked Branch**:
 A git branch whose name, after any prefix directory such as `issue/`, starts with an Issue's ID, tying the branch to that Issue.
 _Avoid_: feature branch

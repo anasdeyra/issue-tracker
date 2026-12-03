@@ -1,0 +1,3 @@
+@@ line 5
+- status: open  # open | in-progress | paused | closed
++ status: closed  # open | in-progress | paused | closed

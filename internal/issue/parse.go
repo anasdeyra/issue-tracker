@@ -205,7 +205,11 @@ func Parse(name string, data []byte) (*File, error) {
 		default:
 			k.Kind = KindOther
 		}
-		k.Comment = trailingComment(f.text(line), vn.LineComment)
+		lc := vn.LineComment
+		if lc == "" {
+			lc = kn.LineComment // "key: # note" with the value on the next lines
+		}
+		k.Comment = trailingComment(f.text(line), lc)
 		f.Keys = append(f.Keys, k)
 	}
 	for i := range f.Keys {
