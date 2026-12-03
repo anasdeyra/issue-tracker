@@ -60,6 +60,10 @@ _Avoid_: fixing commit, closing keyword
 A dated note appended to an Issue by a human or an agent.
 _Avoid_: reply, update
 
+**Format version**:
+The version of the Issue file format. v1 is the current one. A breaking change adds a `version` key to `config.yml` and ships a migration command in the same release.
+_Avoid_: schema version
+
 **Agent**:
 An AI coding tool that reads and edits Issues directly as files or through the CLI.
 _Avoid_: bot

@@ -155,3 +155,33 @@ func TestCommandExitCodePassesThrough(t *testing.T) {
 		t.Errorf("got %+v, want exit 1", r)
 	}
 }
+
+// commandNames returns the commands that `iss help` lists.
+func commandNames(t *testing.T) []string {
+	t.Helper()
+	r := runEnv(Env{Args: []string{"help"}, Dir: t.TempDir()})
+	var names []string
+	_, list, _ := strings.Cut(r.stdout, "Commands:\n")
+	list, _, _ = strings.Cut(list, "\n\n")
+	for _, l := range strings.Split(list, "\n") {
+		names = append(names, strings.Fields(l)[0])
+	}
+	if len(names) < 10 {
+		t.Fatalf("found too few commands in `iss help`: %q", names)
+	}
+	return names
+}
+
+func TestEveryHelpHasAnExample(t *testing.T) {
+	t.Parallel()
+	// covers: CLI-2
+	for _, name := range commandNames(t) {
+		for _, args := range [][]string{{"help", name}, {name, "--help"}} {
+			r := runEnv(Env{Args: args, Dir: t.TempDir()})
+			_, ex, ok := strings.Cut(r.stdout, "\nExample:\n  ")
+			if r.code != 0 || !ok || !strings.HasPrefix(ex, "iss "+name) && name != "help" {
+				t.Errorf("iss %s: want exit 0 and an example starting with %q, got %d:\n%s", strings.Join(args, " "), "iss "+name, r.code, r.stdout)
+			}
+		}
+	}
+}
