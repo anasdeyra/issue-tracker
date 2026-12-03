@@ -38,6 +38,11 @@ type entry struct {
 	Err                                        string
 	Title, Status, Created, Assignee, Reopened string
 	Labels                                     []string
+	// Set by gitState.fill: the Effective Status with its reason (ST-5), the
+	// Linked Branches in ST-4 order and the Closing Commit that applies.
+	Effective, Reason string
+	Branches          []string
+	Closing           *issue.Commit
 }
 
 // loadEntries reads every Issue file in .issues/ (FMT-2) and validates the set
@@ -85,11 +90,79 @@ func loadEntries(root string) ([]*entry, error) {
 	return entries, nil
 }
 
-// effective returns the Effective Status of an Issue and the reason it differs
-// from the stored Status (ST-5). Until the git-aware rules arrive it is the
-// stored Status; every command reads Effective Status through this function.
-func effective(e *entry) (status, reason string) {
-	return e.Status, ""
+// gitState is what the git-aware rules need, read once per command: the
+// configuration, the refs and the latest Closing Commit of each Issue.
+type gitState struct {
+	cfg           issue.Config
+	refs          []issue.Ref
+	defaultBranch string
+	closing       map[string]issue.Commit
+}
+
+// loadGitState reads config.yml, then asks git for the refs and for the
+// Closing Commits of ids: two git processes, however many Issues there are
+// (GIT-2). An unusable config.yml is reported and replaced by defaults.
+func loadGitState(env Env, root string, ids []string) (*gitState, error) {
+	g := &gitState{}
+	cfgPath := ".issues/config.yml"
+	data, err := os.ReadFile(filepath.Join(root, cfgPath))
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return nil, fmt.Errorf("cannot read %s: %w", cfgPath, err)
+	}
+	if err == nil {
+		if fs := issue.ValidateConfig(cfgPath, data); len(fs) > 0 {
+			fmt.Fprintf(env.Stderr, "iss: warning: ignoring %s:%d: %s; run \"iss validate\"\n", cfgPath, fs[0].Line, fs[0].Message)
+		} else {
+			g.cfg = issue.ParseConfig(data)
+		}
+	}
+	refs, err := gitx.Refs(root)
+	if err != nil {
+		return nil, err
+	}
+	g.refs = make([]issue.Ref, len(refs))
+	for i, r := range refs {
+		g.refs[i] = issue.Ref(r)
+	}
+	g.defaultBranch = issue.DefaultBranch(g.refs, g.cfg.DefaultBranch)
+	cands, err := gitx.ClosingCandidates(root, issue.DefaultRefs(g.refs, g.defaultBranch))
+	if err != nil {
+		return nil, err
+	}
+	ic := make([]issue.Commit, len(cands))
+	for i, c := range cands {
+		ic[i] = issue.Commit(c)
+	}
+	g.closing = issue.ClosingCommits(ic, ids)
+	return g, nil
+}
+
+// fill sets the Effective Status, Linked Branches and Closing Commit of every
+// valid entry (ST-5, ST-7). Every command reads Effective Status from there.
+func (g *gitState) fill(entries []*entry) {
+	for _, e := range entries {
+		e.Branches = issue.LinkedBranches(e.ID, g.refs, g.defaultBranch)
+		e.Closing = nil
+		if c, ok := g.closing[e.ID]; ok && issue.ClosingApplies(&c, e.Reopened) {
+			e.Closing = &c
+		}
+		e.Effective, e.Reason = issue.Effective(e.Status, e.Reopened, e.Closing, e.Branches, g.defaultBranch)
+	}
+}
+
+// withGit loads the git state for entries and fills them, so list and show
+// share one code path (T12).
+func withGit(env Env, root string, entries []*entry) error {
+	ids := make([]string, len(entries))
+	for i, e := range entries {
+		ids[i] = e.ID
+	}
+	g, err := loadGitState(env, root, ids)
+	if err != nil {
+		return err
+	}
+	g.fill(entries)
+	return nil
 }
 
 // warnInvalid prints one warning per invalid file and returns the valid

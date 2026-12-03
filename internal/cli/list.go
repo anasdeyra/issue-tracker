@@ -48,9 +48,13 @@ func runList(env Env, status, labels []string, assignee string, all, asJSON bool
 	if err != nil {
 		return fail(env, 1, "cannot read .issues/: %v", err)
 	}
+	valid := warnInvalid(env, entries)
+	if err := withGit(env, root, valid); err != nil {
+		return fail(env, 1, "%v", err)
+	}
 	var shown []*entry
-	for _, e := range warnInvalid(env, entries) {
-		eff, _ := effective(e)
+	for _, e := range valid {
+		eff := e.Effective
 		switch {
 		case all:
 		case len(status) > 0:
@@ -82,12 +86,10 @@ func runList(env Env, status, labels []string, assignee string, all, asJSON bool
 	}
 	idW, stW := 0, 0
 	for _, e := range shown {
-		eff, _ := effective(e)
-		idW, stW = max(idW, len(e.ID)), max(stW, len(eff))
+		idW, stW = max(idW, len(e.ID)), max(stW, len(e.Effective))
 	}
 	for _, e := range shown {
-		eff, _ := effective(e)
-		line := fmt.Sprintf("%-*s  %-*s  %s", idW, e.ID, stW, eff, e.Title)
+		line := fmt.Sprintf("%-*s  %-*s  %s", idW, e.ID, stW, e.Effective, e.Title)
 		if len(e.Labels) > 0 {
 			line += "  [" + strings.Join(e.Labels, ",") + "]"
 		}

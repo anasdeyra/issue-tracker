@@ -1,7 +1,7 @@
 ---
 id: srwv
 title: T12 Effective Status in list and show
-status: open  # open | in-progress | paused | closed
+status: closed  # open | in-progress | paused | closed
 labels: [v1]
 created: 2026-12-03T21:42:57Z
 ---

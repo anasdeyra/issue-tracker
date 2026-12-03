@@ -39,6 +39,9 @@ func runShow(env Env, arg string, asJSON bool) int {
 	if err != nil {
 		return fail(env, 1, "%v", err)
 	}
+	if err := withGit(env, root, []*entry{e}); err != nil {
+		return fail(env, 1, "%v", err)
+	}
 	f := e.File
 
 	if asJSON {
@@ -54,12 +57,11 @@ func runShow(env Env, arg string, asJSON bool) int {
 
 	w := env.Stdout
 	fmt.Fprintf(w, "%s  %s\n", e.ID, e.Title)
-	eff, reason := effective(e)
-	status := "Status: " + eff
-	if eff != e.Status {
+	status := "Status: " + e.Effective
+	if e.Effective != e.Status {
 		status += " (stored: " + e.Status
-		if reason != "" {
-			status += "; " + reason
+		if e.Reason != "" {
+			status += "; " + e.Reason
 		}
 		status += ")"
 	}
@@ -73,6 +75,9 @@ func runShow(env Env, arg string, asJSON bool) int {
 	fmt.Fprintf(w, "Created: %s\n", e.Created)
 	if e.Reopened != "" {
 		fmt.Fprintf(w, "Reopened: %s\n", e.Reopened)
+	}
+	if len(e.Branches) > 0 {
+		fmt.Fprintf(w, "Branches: %s\n", strings.Join(e.Branches, ", "))
 	}
 	fmt.Fprintf(w, "File: %s\n\n", e.Path)
 	if f.Description != "" {

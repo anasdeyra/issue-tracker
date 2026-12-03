@@ -3,6 +3,7 @@ package cli
 import (
 	"encoding/json"
 	"io"
+	"sort"
 )
 
 // issueJSON is the Issue object of JSON-1. Fields may be added but never
@@ -37,14 +38,18 @@ type showJSON struct {
 }
 
 func toJSON(e *entry) issueJSON {
-	status, reason := effective(e)
 	j := issueJSON{
 		ID: e.ID, Title: e.Title, Status: e.Status,
-		EffectiveStatus: status, EffectiveReason: reason,
+		EffectiveStatus: e.Effective, EffectiveReason: e.Reason,
 		Labels: []string{}, Created: e.Created, Path: e.Path,
 		LinkedBranches: []string{},
 	}
 	j.Labels = append(j.Labels, e.Labels...)
+	j.LinkedBranches = append(j.LinkedBranches, e.Branches...)
+	sort.Strings(j.LinkedBranches)
+	if e.Closing != nil {
+		j.ClosingCommit = &e.Closing.Hash
+	}
 	if e.Assignee != "" {
 		j.Assignee = &e.Assignee
 	}

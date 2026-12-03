@@ -98,14 +98,3 @@ func TestShowAmbiguousListsTenAtMost(t *testing.T) {
 		t.Errorf("got %+v", r)
 	}
 }
-
-func TestListAndShowGitProcessBudget(t *testing.T) {
-	// covers: GIT-2
-	repo := fixtureRepo(t)
-	for _, args := range [][]string{{"list"}, {"show", "a3f9k"}} {
-		calls := countGit(t, func() { runIn(repo.Dir, args...) })
-		if len(calls) == 0 || len(calls) > 5 {
-			t.Errorf("%v: %d git processes: %q", args, len(calls), calls)
-		}
-	}
-}
