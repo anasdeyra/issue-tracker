@@ -38,7 +38,7 @@ func dirNames(t *testing.T, dir string) string {
 
 func TestReidFixesDuplicate(t *testing.T) {
 	t.Parallel()
-	// covers: REID-1, REID-2, REID-3, VAL-6
+	// covers: REID-1, REID-2, REID-3, VAL-6, FMT-15
 	repo := dupRepo(t, "g7h8-two.md")
 	if r := runIn(repo.Dir, "validate"); r.code != 1 {
 		t.Fatalf("setup: %+v", r)

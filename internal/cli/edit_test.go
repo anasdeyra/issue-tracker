@@ -20,7 +20,7 @@ func editRepo(t *testing.T, content string) (dir, file string) {
 
 func TestEditFlagsByteStable(t *testing.T) {
 	t.Parallel()
-	// covers: EDIT-1, EDIT-3, FMT-17, FMT-22, FMT-23
+	// covers: EDIT-1, EDIT-3, FMT-15, FMT-17, FMT-22, FMT-23
 	for name, tc := range map[string]struct {
 		args []string
 		want string

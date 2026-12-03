@@ -128,7 +128,7 @@ func TestValidateKeyValues(t *testing.T) {
 }
 
 func TestValidateFilenameID(t *testing.T) {
-	// covers: VAL-5, VAL-9
+	// covers: FMT-3, VAL-5, VAL-9
 	f := issueFile(t, "b4m7n-other.md", okID, okTitle, okStatus, okCreated)
 	wantFindings(t, Validate([]*File{f}), `.issues/b4m7n-other.md:2:error:filename ID "b4m7n" does not match id "a3f9k"`)
 
