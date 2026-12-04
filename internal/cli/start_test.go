@@ -205,7 +205,7 @@ func TestStartOnlySwitchesBranches(t *testing.T) {
 			mutating = append(mutating, c)
 		}
 	}
-	if len(mutating) != 1 || mutating[0] != "switch -c a3f9k-x" {
+	if len(mutating) != 1 || mutating[0] != "checkout -b a3f9k-x" {
 		t.Errorf("git calls %q", calls)
 	}
 }

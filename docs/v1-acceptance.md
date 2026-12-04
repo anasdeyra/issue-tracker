@@ -18,7 +18,7 @@ Local environment for every number below: Linux amd64, Intel Core i3-1315U (8 th
 | `go install github.com/anasdeyra/issue-tracker/cmd/iss@v1.0.0` | The module path is assumed (PRD open question 1) and the repository does not exist. | Run it after the tag exists. |
 | License | Not chosen (PRD open question 2). `LICENSE` is a placeholder. | Pick a license and replace the file. |
 | Tag `v1.0.0` | Depends on all of the above. | Tag after the release candidate is clean. |
-| git older than 2.43 | ENV-2 says 2.25 or later. No older git was tried. | Optional CI job with git 2.25. |
+| git older than 2.43 | ENV-2 says 1.8.4 or later. The full suite passed locally on git built from source at 1.8.4.5, 2.0.0, 2.5.0, 2.10.0, 2.17.0, 2.25.0 and 2.43.0, and failed on 1.8.3.1. No CI job runs an old git. | Optional CI job with git 1.8.4. |
 | A real Agent run | The optional T21 run was not done. The scenario test follows the README steps by script. | Run an Agent on a sample repository with only `.issues/README.md`. |
 
 ## Criterion 1: every command works on all platforms

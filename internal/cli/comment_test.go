@@ -112,6 +112,9 @@ func TestCommentNoAuthor(t *testing.T) {
 	}
 	t.Setenv("GIT_CONFIG_GLOBAL", empty)
 	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
+	// GIT_CONFIG_GLOBAL needs git 2.32; HOME and XDG cover older git.
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	dir, file := editRepo(t, commentHead)
 	if _, err := gitx.Run(dir, "config", "--unset", "user.name"); err != nil {
 		t.Fatal(err)

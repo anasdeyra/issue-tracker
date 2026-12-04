@@ -203,7 +203,7 @@ func TestNewNeverReusesKnownIDs(t *testing.T) {
 	t.Run("file only on another branch", func(t *testing.T) {
 		// covers: ID-2
 		repo := initRepo(t)
-		repo.Git("switch", "--quiet", "-c", "other")
+		repo.Git("checkout", "--quiet", "-b", "other")
 		repo.Write(".issues/bbbb-other.md", "x")
 		repo.Commit("add on other")
 		repo.Switch("main")

@@ -67,12 +67,12 @@ func runStart(env Env, arg string) int {
 	switch {
 	case len(e.Branches) > 0 && slices.ContainsFunc(g.refs, func(r issue.Ref) bool { return r.Name == "refs/heads/"+e.Branches[0] }):
 		branch = e.Branches[0] // local Linked Branches come first
-		gitArgs = []string{branch}
+		gitArgs = []string{branch, "--"}
 	case len(e.Branches) > 0:
 		// A remote Linked Branch is "<remote>/<name>"; --track makes the
 		// local branch "<name>" without guessing between remotes.
 		_, branch, _ = strings.Cut(e.Branches[0], "/")
-		gitArgs = []string{"--track", e.Branches[0]}
+		gitArgs = []string{"--track", e.Branches[0], "--"}
 	default:
 		prefix := g.cfg.BranchPrefix
 		if prefix != "" && !prefixRe.MatchString(prefix) {
@@ -82,12 +82,12 @@ func runStart(env Env, arg string) int {
 		if slug := branchSlug(e); slug != "" {
 			branch += "-" + slug
 		}
-		gitArgs = []string{"-c", branch}
+		gitArgs = []string{"-b", branch}
 	}
-	if err := gitx.Switch(root, gitArgs...); err != nil {
+	if err := gitx.Checkout(root, gitArgs...); err != nil {
 		var ge *gitx.Error
 		if errors.As(err, &ge) {
-			return fail(env, 1, "git switch failed: %s", strings.TrimSpace(ge.Stderr))
+			return fail(env, 1, "git checkout failed: %s", strings.TrimSpace(ge.Stderr))
 		}
 		return fail(env, 1, "%v", err)
 	}

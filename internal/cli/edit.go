@@ -115,7 +115,7 @@ func runFlagEdit(env Env, arg string, edit func(*issue.File, []string) (*issue.F
 }
 
 // runEditorEdit implements EDIT-2: open the file in the editor, then validate
-// it. The editor is the one thing besides `git switch` that changes state
+// it. The editor is the one thing besides `git checkout` that changes state
 // outside iss's own writes: it is the user's choice, not a git command.
 func runEditorEdit(env Env, arg string) int {
 	root, e, err := loadOne(env, arg)

@@ -55,7 +55,7 @@ func Run(dir string, args ...string) ([]byte, error) {
 func Root(dir string) (string, error) {
 	out, err := Run(dir, "rev-parse", "--show-toplevel")
 	var ge *Error
-	if errors.As(err, &ge) && strings.Contains(ge.Stderr, "not a git repository") {
+	if errors.As(err, &ge) && strings.Contains(strings.ToLower(ge.Stderr), "not a git repository") {
 		return "", ErrNotRepository
 	}
 	if err != nil {

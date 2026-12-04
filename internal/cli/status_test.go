@@ -109,6 +109,9 @@ func TestCloseReasonNoAuthor(t *testing.T) {
 	// Not parallel: hides every git config file but the repository's own.
 	t.Setenv("GIT_CONFIG_GLOBAL", t.TempDir()+"/none")
 	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
+	// GIT_CONFIG_GLOBAL needs git 2.32; HOME and XDG cover older git.
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	dir, file := editRepo(t, issueFile("a3f9k", "open", ""))
 	mustGit(t, dir, "config", "--unset", "user.name")
 	r := statusIn(dir, "close", "a3f9k", "--reason", "x")

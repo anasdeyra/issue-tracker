@@ -204,7 +204,7 @@ func TestDefaultBranchConfig(t *testing.T) {
 	t.Parallel()
 	// covers: ST-1, FMT-24
 	repo := trackerRepo(t)
-	repo.Git("switch", "--quiet", "-c", "develop")
+	repo.Git("checkout", "--quiet", "-b", "develop")
 	repo.Commit("fix\n\nCloses: a3f9k")
 	if j := showIssue(t, repo.Dir, "a3f9k"); j.EffectiveStatus != "open" {
 		t.Errorf("default is main, so a commit on develop does not close: %+v", j)

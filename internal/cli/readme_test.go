@@ -24,7 +24,7 @@ func TestReadmeDocumentsTheCLI(t *testing.T) {
 	}
 	// covers: ENV-2, NFR-5
 	for _, c := range []struct{ what, want string }{
-		{"minimum git version", "git 2.25"},
+		{"minimum git version", "git 1.8.4"},
 		{"format version", "format version 1"},
 		{"install command", "go install github.com/anasdeyra/issue-tracker/cmd/iss@latest"},
 		{"Closing Commit convention", "Closes: "},

@@ -256,6 +256,9 @@ func TestUserName(t *testing.T) {
 	}
 	t.Setenv("GIT_CONFIG_GLOBAL", empty)
 	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
+	// GIT_CONFIG_GLOBAL needs git 2.32; HOME and XDG cover older git.
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	if got, err := gitx.UserName(r.Dir); err != nil || got != "" {
 		t.Errorf("unset: got %q, %v; want empty and no error", got, err)
 	}

@@ -12,7 +12,7 @@ Created in [T3 Code](https://t3.codes).
 go install github.com/anasdeyra/issue-tracker/cmd/iss@latest
 ```
 
-`iss` is one binary. Its only runtime dependency is git 2.25 or later on your `PATH`.
+`iss` is one binary. Its only runtime dependency is git 1.8.4 or later on your `PATH`.
 
 ## Quickstart
 
@@ -31,7 +31,7 @@ iss start a3f9k                            # switches to the branch a3f9k-login-
 # ...fix the bug, then commit the fix with this line in the message:
 git add -A && git commit -m "Fix login with a plus sign" -m "Closes: a3f9k"
 
-git switch main && git merge --no-ff --no-edit a3f9k-login-fails-with-a-plus-sign
+git checkout main && git merge --no-ff --no-edit a3f9k-login-fails-with-a-plus-sign
 iss list --all
 # a3f9k  closed  Login fails with a plus sign  [bug]
 ```
@@ -56,7 +56,7 @@ Your ID will differ from `a3f9k`. Any unambiguous prefix of an ID works on the c
 | `iss validate` | Check every Issue file. Exits 1 on errors, so it suits CI and pre-commit hooks. |
 | `iss reid <file>` | Give an Issue a new ID after a duplicate. |
 
-Run `iss help <command>` for the flags and an example. `iss` never commits, pushes, fetches or touches the network. The only git command it changes anything with is `git switch`, run by `iss start`.
+Run `iss help <command>` for the flags and an example. `iss` never commits, pushes, fetches or touches the network. The only git command it changes anything with is `git checkout`, run by `iss start`.
 
 ## How an Issue closes
 

@@ -122,7 +122,7 @@ var allowedGit = []string{
 }
 
 // disallowedGit returns why c is not in the SRD §10 list, or "" when it is.
-// Only `iss start` may run `git switch` (ENV-5); nothing may touch the
+// Only `iss start` may run `git checkout` (ENV-5); nothing may touch the
 // network (ENV-4).
 func disallowedGit(c gitCall) string {
 	for _, a := range allowedGit {
@@ -130,11 +130,11 @@ func disallowedGit(c gitCall) string {
 			return ""
 		}
 	}
-	if strings.HasPrefix(c.git, "switch ") {
+	if strings.HasPrefix(c.git, "checkout ") {
 		if c.iss == "start" {
 			return ""
 		}
-		return "only iss start may run git switch (ENV-5)"
+		return "only iss start may run git checkout (ENV-5)"
 	}
 	return "not in the SRD §10 list (ENV-4, ENV-5)"
 }
@@ -160,11 +160,11 @@ func TestGitGuardRejectsForbiddenCommands(t *testing.T) {
 			t.Errorf("%s: %s", a, why)
 		}
 	}
-	if disallowedGit(gitCall{"start", "switch -c a3f9k-x"}) != "" || disallowedGit(gitCall{"start", "switch --track origin/a3f9k-x"}) != "" {
-		t.Error("start must be allowed to switch")
+	if disallowedGit(gitCall{"start", "checkout -b a3f9k-x"}) != "" || disallowedGit(gitCall{"start", "checkout --track origin/a3f9k-x --"}) != "" {
+		t.Error("start must be allowed to check out")
 	}
-	if disallowedGit(gitCall{"comment", "switch main"}) == "" {
-		t.Error("only start may switch")
+	if disallowedGit(gitCall{"comment", "checkout main --"}) == "" {
+		t.Error("only start may check out")
 	}
 }
 

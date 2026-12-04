@@ -1,6 +1,7 @@
 package testgit
 
 import (
+	"github.com/anasdeyra/issue-tracker/internal/gitx"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -13,11 +14,13 @@ func TestNFR1Fixture(t *testing.T) {
 	r := NFR1Fixture(t)
 
 	count := func(args ...string) int {
-		out := r.Git(args...)
-		if out == "" {
-			return 0
+		n := 0
+		for _, line := range strings.Split(r.Git(args...), "\n") {
+			if line != "" { // older git prints a blank line per commit for --format=
+				n++
+			}
 		}
-		return len(strings.Split(out, "\n"))
+		return n
 	}
 	if got := count("rev-list", "main"); got != 10000 {
 		t.Errorf("commits on main = %d, want 10000", got)
@@ -31,8 +34,9 @@ func TestNFR1Fixture(t *testing.T) {
 	if got := count("for-each-ref", "refs/remotes/origin"); got != 101 { // 100 branches and origin/HEAD
 		t.Errorf("remote-tracking refs = %d, want 101", got)
 	}
-	if got := count("log", "--all", "--no-renames", "--diff-filter=A", "--name-only", "--format=", "--", ".issues/"); got != 2000 {
-		t.Errorf("Issue files added over history = %d, want 2000", got)
+	// Git before 2.5 lists modified files too; the distinct names are the same.
+	if added, err := gitx.AddedIssueFiles(r.Dir); err != nil || len(added) != 2000 {
+		t.Errorf("Issue files added over history = %d, %v; want 2000", len(added), err)
 	}
 	files, err := filepath.Glob(filepath.Join(r.Dir, ".issues", "*.md"))
 	if err != nil {

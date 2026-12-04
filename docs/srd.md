@@ -38,10 +38,10 @@ Internal components, each a Go package (see [plan](plan-v1.md#3-code-layout)):
 ## 4. Environment and constraints
 
 - **ENV-1** `iss` MUST be a single executable built with Go and `CGO_ENABLED=0`, for linux, darwin and windows on amd64 and arm64.
-- **ENV-2** The only runtime dependency MUST be `git` 2.25 or later on `PATH`.
+- **ENV-2** The only runtime dependency MUST be `git` 1.8.4 or later on `PATH`. 1.8.4 is the oldest version the test suite was run on; 1.8.3.1 fails because it lacks `%(symref)` in `for-each-ref`, which `origin/HEAD` detection needs.
 - **ENV-3** Build dependencies MUST be the Go standard library plus `go.yaml.in/yaml/v3`. Adding another dependency requires a recorded decision.
 - **ENV-4** `iss` MUST NOT open network connections, and MUST NOT run git commands that do (`fetch`, `pull`, `push`, `clone`, `ls-remote`).
-- **ENV-5** `iss` MUST NOT create commits, change the index, or change git configuration. The only git command that changes repository state is `git switch`, run by `iss start`.
+- **ENV-5** `iss` MUST NOT create commits, change the index, or change git configuration. The only git command that changes repository state is `git checkout`, run by `iss start`.
 
 ## 5. Data format
 
@@ -244,8 +244,8 @@ See [ADR 0003](adr/0003-closing-commits-not-merge-detection.md) for the reasonin
 ### 8.9 `iss start <id>`
 
 - **START-1** Fails with `<id> is closed; run "iss reopen <id>" first` when the Effective Status is `closed`.
-- **START-2** When a Linked Branch exists, runs `git switch <name>`, preferring a local branch and otherwise the first remote one by name, for which git creates a tracking branch.
-- **START-3** Otherwise runs `git switch -c <branch_prefix><id>-<slug>` from the current `HEAD`, where the slug is taken from the filename. When the filename has no slug, the branch is `<branch_prefix><id>`. `branch_prefix` defaults to empty.
+- **START-2** When a Linked Branch exists, runs `git checkout <name> --`, preferring a local branch and otherwise `git checkout --track <remote>/<name> --` for the first remote one by name, for which git creates a tracking branch.
+- **START-3** Otherwise runs `git checkout -b <branch_prefix><id>-<slug>` from the current `HEAD`, where the slug is taken from the filename. When the filename has no slug, the branch is `<branch_prefix><id>`. `branch_prefix` defaults to empty.
 - **START-4** Prints the branch name, then `When the fix is ready, add this line to its commit message:` and `Closes: <full id>`. When the stored Status is `paused`, also prints that the Issue stays paused until its Status is set to `open`.
 - **START-5** A git failure (for example local changes that block the switch) is passed through on stderr and the command exits 1.
 
@@ -304,7 +304,7 @@ Informative: the expected invocations are
 | Known IDs from history | `git log --all --no-renames --diff-filter=A --name-only --format= -- .issues/` |
 | Closing Commits | `git log <default refs> -i -E --grep=^[[:space:]]*closes: --format=%H%x00%ct%x00%B%x00` |
 | Author | `git config --get user.name` |
-| Start | `git switch <name>` or `git switch -c <name>` |
+| Start | `git checkout <name> --`, `git checkout --track <remote>/<name> --` or `git checkout -b <name>` |
 
 ## 11. Non-functional requirements
 

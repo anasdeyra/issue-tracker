@@ -1,6 +1,7 @@
 package gitx
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -15,6 +16,9 @@ import (
 func AddedIssueFiles(root string) ([]string, error) {
 	out, err := Run(root, "log", "--all", "--no-renames", "--diff-filter=A", "--name-only", "--format=", "--", ".issues/")
 	if err != nil {
+		if noCommits(err) {
+			return nil, nil
+		}
 		return nil, err
 	}
 	seen := map[string]bool{}
@@ -28,6 +32,16 @@ func AddedIssueFiles(root string) ([]string, error) {
 		names = append(names, name)
 	}
 	return names, nil
+}
+
+// noCommits reports git's "no commits yet" failure, which older git gives for
+// `git log` in an empty repository where newer git succeeds (GIT-3, ST-8).
+func noCommits(err error) bool {
+	var ge *Error
+	if !errors.As(err, &ge) {
+		return false
+	}
+	return strings.Contains(ge.Stderr, "bad default revision") || strings.Contains(ge.Stderr, "does not have any commits yet")
 }
 
 // Commit is a commit's hash, committer time and full message.

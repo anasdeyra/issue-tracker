@@ -90,7 +90,7 @@ func (r *Repo) Branch(name string) {
 // Switch checks out an existing branch.
 func (r *Repo) Switch(name string) {
 	r.t.Helper()
-	r.Git("switch", "--quiet", name)
+	r.Git("checkout", "--quiet", name)
 }
 
 // Clone makes a new repository from this one, configured like New's.
@@ -113,12 +113,9 @@ func (r *Repo) Merge(branch string, mode MergeMode) {
 	case FastForward:
 		r.Git("merge", "--quiet", "--ff-only", branch)
 	case Rebase:
-		current := r.Git("rev-parse", "--abbrev-ref", "HEAD")
-		r.Git("switch", "--quiet", "--detach", branch)
-		r.Git("rebase", "--quiet", "--force-rebase", current)
-		tip := r.Git("rev-parse", "HEAD")
-		r.Switch(current)
-		r.Git("merge", "--quiet", "--ff-only", tip)
+		// Replay the branch's commits on top of HEAD, as a host's "rebase and
+		// merge" does. cherry-pick behaves the same on every supported git.
+		r.Git("cherry-pick", "--allow-empty", "--keep-redundant-commits", "HEAD.."+branch)
 	case Squash:
 		r.Git("merge", "--quiet", "--squash", branch)
 		r.Git("commit", "--quiet", "--allow-empty", "--no-edit") // uses the squashed messages
