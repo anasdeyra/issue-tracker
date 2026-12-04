@@ -145,6 +145,10 @@ func readBodyFile(env Env, path string) (string, error) {
 func createExclusive(path string, data []byte) error {
 	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 	if err != nil {
+		// Windows reports "is a directory" instead of ErrExist when a directory holds the name.
+		if _, serr := os.Lstat(path); serr == nil {
+			return fs.ErrExist
+		}
 		return err
 	}
 	_, err = f.Write(data)

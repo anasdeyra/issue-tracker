@@ -1,2 +1,5 @@
+# Repo files use LF everywhere, including Windows checkouts (go:embed and gofmt need it).
+* text=auto eol=lf
+
 # Golden files are compared byte for byte; keep git from rewriting line endings.
 internal/**/testdata/** -text
